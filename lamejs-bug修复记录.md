@@ -27,4 +27,4 @@ function Mp3Encoder(channels, samplerate, kbps) {
 
 ps: 固定码率后，我们调用`encodeBuffer`时音频数据参数的采样率必须和我们给lamejs设置的采样率一致。so，如果我们录音得到的PCM数据是48khz，要32khz的mp3，那么我们调用`encodeBuffer`前就要把PCM数据抽样成32khz，然后传给lamejs进行编码。不然声音会被拉长或压扁。
 
-后面还在lamejs发现[一个RP](https://github.com/zhuker/lamejs/pull/11/files)，修复方法和这个一模一样，这就尴尬了，白忙活了，还不如copy来的快。
+后面还在lamejs发现[一个PR](https://github.com/zhuker/lamejs/pull/11/files)，修复方法和这个一模一样，这就尴尬了，白忙活了，还不如copy来的快。
