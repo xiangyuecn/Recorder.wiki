@@ -1,3 +1,4 @@
+# 2018-12-17
 ## 关于码率不能低于64kbps的解决办法
 
 lamejs，64kbps录的太大了，和那种一秒1kb的差距太大，8kbps能达到1kb但声音差太别明显，16kbps又小音质还行。
@@ -28,3 +29,10 @@ function Mp3Encoder(channels, samplerate, kbps) {
 ps: 固定码率后，我们调用`encodeBuffer`时音频数据参数的采样率必须和我们给lamejs设置的采样率一致。so，如果我们录音得到的PCM数据是48khz，要32khz的mp3，那么我们调用`encodeBuffer`前就要把PCM数据抽样成32khz，然后传给lamejs进行编码。不然声音会被拉长或压扁。
 
 后面还在lamejs发现[一个PR](https://github.com/zhuker/lamejs/pull/11/files)，修复方法和这个一模一样，这就尴尬了，白忙活了，还不如copy来的快。
+
+
+# 2019-11-03
+## 编码出来的mp3文件LAME信息乱码
+问题在于lamejs中的版本信息写入二进制时采用的charAt，导致乱码，改成charCodeAt完成修复。
+
+已在lamejs提交了一个issue: [https://github.com/zhuker/lamejs/issues/67](https://github.com/zhuker/lamejs/issues/67)
